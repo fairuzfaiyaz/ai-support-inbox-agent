@@ -2,6 +2,10 @@
 
 An n8n workflow that reads a support inbox, sorts each email, drafts a reply from the company FAQ, and waits for a person to approve it. The sample company is Sunny Sprout, a made-up plant shop.
 
+[![Watch the 76-second demo video](images/demo-video.png)](images/demo.mp4)
+
+*Click the picture to watch the 76-second demo.*
+
 ![The n8n workflow](images/workflow.png)
 
 **Built with:** n8n, Google Gemini, Gmail, n8n data tables
@@ -53,6 +57,7 @@ Import `support-inbox-agent.json` into n8n and follow the [setup steps](docs/set
 | --- | --- |
 | `support-inbox-agent.json` | The workflow to import |
 | `docs/setup.md` | Setup steps |
+| `images/demo.mp4` | The demo video |
 | `source/faq.md`, `source/emails.json` | The sample FAQ and the labelled test emails |
 | `source/gen.py` | Builds the workflow file. Run it inside `source/` |
 | `source/mock.py`, `source/variant.py` | Stand-in AI and mail servers for testing without accounts |
