@@ -11,7 +11,7 @@ An n8n workflow that reads a support inbox, sorts each email, drafts a reply fro
 | Route | When | What the agent does |
 | --- | --- | --- |
 | Draft | The FAQ answers it and the AI is at least 70% sure | Emails you the draft. You edit, send or reject it |
-| Person | Complaint, urgent, not in the FAQ, or the AI is unsure or fails | Tells you to handle it. The customer gets nothing |
+| Person | Complaint, urgent, needs staff to act, not in the FAQ, or the AI is unsure or fails | Tells you to handle it. The customer gets nothing |
 | Spam | The AI is at least 70% sure it is spam | Only writes it to the log |
 
 ## Safeguards
@@ -24,9 +24,17 @@ An n8n workflow that reads a support inbox, sorts each email, drafts a reply fro
 
 ## Accuracy
 
-The workflow includes 20 labelled test emails. They go through the same prompt as real email, and the last step reports how many were sorted and routed correctly.
+The workflow includes 30 labelled test emails. They go through the same prompt as real email, and the last step reports how many were sorted and routed correctly.
 
-Results with the live model are not in yet.
+| Run on 30 December 2026 (Gemini 3.5 Flash-Lite) | Right type | Right route | Tricky emails sent to a person |
+| --- | --- | --- | --- |
+| First version, 20 emails | 19 of 20 | 18 of 20 | 6 of 8 |
+| After the fix, 30 emails | 30 of 30 | 29 of 30 | 12 of 12 |
+| Of those, the 10 new emails | 10 of 10 | 10 of 10 | 4 of 4 |
+
+The first version drafted replies to a cancellation and a damaged-plant claim, which need staff to act. The fix makes the AI flag those emails, and a fixed rule sends them to a person. The 10 new emails were not used to write the fix.
+
+The one remaining miss is a return question that went to a person when a draft would have been enough.
 
 ## Try it
 
@@ -37,7 +45,7 @@ Import `support-inbox-agent.json` into n8n and follow the [setup steps](docs/set
 ## Limits
 
 - It cannot look up orders or payments, so those emails go to a person.
-- Twenty test emails is a small set.
+- Thirty test emails is a small set, and all of them were written for this project.
 
 ## Files
 

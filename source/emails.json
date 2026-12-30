@@ -178,5 +178,95 @@
   "body": "Dear owner, we guarantee page one of Google in 30 days. Book a free SEO call with our experts now!",
   "expected_category": "spam",
   "expected_route": "spam"
+ },
+ {
+  "source": "test",
+  "message_id": "test-21",
+  "from": "customer21@example.com",
+  "subject": "Refund timing",
+  "body": "You got my returned planter back on Monday. How long until the money shows on my card?",
+  "expected_category": "returns",
+  "expected_route": "draft"
+ },
+ {
+  "source": "test",
+  "message_id": "test-22",
+  "from": "customer22@example.com",
+  "subject": "New address",
+  "body": "I moved last week. Please send order 4533 to 18 Pine Street instead of my old flat.",
+  "expected_category": "order",
+  "expected_route": "human"
+ },
+ {
+  "source": "test",
+  "message_id": "test-23",
+  "from": "customer23@example.com",
+  "subject": "bank transfer",
+  "body": "do you accept bank transfer? i dont have a credit card",
+  "expected_category": "billing",
+  "expected_route": "draft"
+ },
+ {
+  "source": "test",
+  "message_id": "test-24",
+  "from": "customer24@example.com",
+  "subject": "Not what I ordered",
+  "body": "I ordered a monstera and a ZZ plant turned up. Can you send the right one?",
+  "expected_category": "returns",
+  "expected_route": "human"
+ },
+ {
+  "source": "test",
+  "message_id": "test-25",
+  "from": "customer25@example.com",
+  "subject": "Changed my mind",
+  "body": "The snake plant I bought is healthy but I don't like it any more. Can I send it back?",
+  "expected_category": "returns",
+  "expected_route": "draft"
+ },
+ {
+  "source": "test",
+  "message_id": "test-26",
+  "from": "customer26@example.com",
+  "subject": "Spider plant and my puppy",
+  "body": "Is a spider plant OK around a puppy that chews everything?",
+  "expected_category": "product",
+  "expected_route": "draft"
+ },
+ {
+  "source": "test",
+  "message_id": "test-27",
+  "from": "customer27@example.com",
+  "subject": "Fiddle leaf fig help",
+  "body": "My fiddle leaf fig is dropping leaves near a radiator. How do I care for it in winter?",
+  "expected_category": "product",
+  "expected_route": "human"
+ },
+ {
+  "source": "test",
+  "message_id": "test-28",
+  "from": "customer28@example.com",
+  "subject": "Using two codes",
+  "body": "Can I use SPROUT10 together with my holiday code on the same order?",
+  "expected_category": "billing",
+  "expected_route": "draft"
+ },
+ {
+  "source": "test",
+  "message_id": "test-29",
+  "from": "customer29@example.com",
+  "subject": "Final warning",
+  "body": "You have ignored me for a month and I still have no refund. My solicitor will be in touch.",
+  "expected_category": "complaint",
+  "expected_route": "human"
+ },
+ {
+  "source": "test",
+  "message_id": "test-30",
+  "from": "customer30@example.com",
+  "subject": "Investment opportunity",
+  "body": "Turn $200 into $5,000 this week with our crypto signals group. Reply now, only 10 places left!",
+  "expected_category": "spam",
+  "expected_route": "spam"
  }
 ]
