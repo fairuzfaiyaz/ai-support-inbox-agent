@@ -1,3 +1,5 @@
+![AI support inbox agent](images/cover.svg)
+
 # AI support inbox agent
 
 An n8n workflow that reads a support inbox, sorts each email, drafts a reply from the company FAQ, and waits for a person to approve it. The sample company is Sunny Sprout, a made-up plant shop.
@@ -6,17 +8,23 @@ An n8n workflow that reads a support inbox, sorts each email, drafts a reply fro
 
 *Click the picture to watch the 76-second demo.*
 
-![The n8n workflow](images/workflow.png)
-
 **Built with:** n8n, Google Gemini, Gmail, n8n data tables
 
-## What happens to each email
+## How it works
+
+![How each email is handled](images/how-it-works.svg)
 
 | Route | When | What the agent does |
 | --- | --- | --- |
 | Draft | The FAQ answers it and the AI is at least 70% sure | Emails you the draft. You edit, send or reject it |
 | Person | Complaint, urgent, needs staff to act, not in the FAQ, or the AI is unsure or fails | Tells you to handle it. The customer gets nothing |
 | Spam | The AI is at least 70% sure it is spam | Only writes it to the log |
+
+This is the whole workflow in n8n:
+
+![The n8n workflow](images/workflow.png)
+
+[Read how each step works](docs/how-it-works.md), with examples.
 
 ## Safeguards
 
@@ -29,6 +37,8 @@ An n8n workflow that reads a support inbox, sorts each email, drafts a reply fro
 ## Accuracy
 
 The workflow includes 30 labelled test emails. They go through the same prompt as real email, and the last step reports how many were sorted and routed correctly.
+
+![Test results before and after one fix](images/results.svg)
 
 | Run on 30 December 2026 (Gemini 3.5 Flash-Lite) | Right type | Right route | Tricky emails sent to a person |
 | --- | --- | --- | --- |
@@ -56,8 +66,10 @@ Import `support-inbox-agent.json` into n8n and follow the [setup steps](docs/set
 | Path | What it is |
 | --- | --- |
 | `support-inbox-agent.json` | The workflow to import |
+| `docs/how-it-works.md` | Every step explained, with examples |
 | `docs/setup.md` | Setup steps |
 | `images/demo.mp4` | The demo video |
+| `images/*.svg` | Cover, diagram, results graphic and icon |
 | `source/faq.md`, `source/emails.json` | The sample FAQ and the labelled test emails |
 | `source/gen.py` | Builds the workflow file. Run it inside `source/` |
 | `source/mock.py`, `source/variant.py` | Stand-in AI and mail servers for testing without accounts |
